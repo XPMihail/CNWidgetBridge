@@ -1,0 +1,2 @@
+-keep class com.xpmihail.cnwidgetbridge.xposed.** { *; }
+-keep class org.luckypray.dexkit.** { *; }

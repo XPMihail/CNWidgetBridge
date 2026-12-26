@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CNWidgetBridge</string>
+    <string name="xposed_description">Bridge ColorOS CN widgets, Quick Glance, and region-locked widget fixes onto Global OxygenOS / ColorOS.</string>
+</resources>

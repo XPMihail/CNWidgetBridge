@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <package android:name="com.coloros.assistantscreen" />
+        <package android:name="com.oplus.pantanal.ums" />
+        <package android:name="com.nearme.instant.card" />
+        <package android:name="com.android.launcher" />
+        <package android:name="com.coloros.digitalwellbeing" />
+        <package android:name="com.coloros.calculator" />
+        <package android:name="com.oneplus.calculator" />
+        <package android:name="com.oneplus.deskclock" />
+        <package android:name="com.coloros.weather2" />
+        <package android:name="com.finshell.wallet" />
+        <package android:name="com.oneplus.filemanager" />
+        <package android:name="com.coloros.filemanager" />
+        <package android:name="org.lsposed.corepatch" />
+        <package android:name="com.coderstory.toolkit" />
+    </queries>
+
+    <application
+        android:name=".CNWidgetBridgeApp"
+        android:allowBackup="true"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CNWidgetBridge">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="@string/xposed_description" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+        <meta-data
+            android:name="xposedsharedprefs"
+            android:value="true" />
+        <meta-data
+            android:name="xposedscope"
+            android:resource="@array/xposed_scope" />
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>
