@@ -28,8 +28,8 @@ Note: The app reads the CN version of Smart Suggestion Service (`com.oplus.panta
 | Component                    | Package                        | Tested versions                                  |
 | ---------------------------- | ------------------------------ | ------------------------------------------------ |
 | Quick Glance                 | `com.coloros.assistantscreen`  | 17.1.24                                          |
-| UMS (Global)                 | `com.oplus.pantanal.ums`       | 17.26.6                                          |
-| UMS (CN)                     | `com.oplus.pantanal.ums`       | 17.30.5                                          |
+| UMS (Global)                 | `com.oplus.pantanal.ums`       | 17.26.6, 17.30.0                                 |
+| UMS (CN)                     | `com.oplus.pantanal.ums`       | 17.30.5, 17.30.0                                 |
 | CardService                  | `com.nearme.instant.card`      | 11.1.1                                           |
 | System Launcher              | `com.android.launcher`         | 17.6.5                                           |
 | Digital Wellbeing (Optional) | `com.coloros.digitalwellbeing` | 17.8.1, 17.8.0                                   |
