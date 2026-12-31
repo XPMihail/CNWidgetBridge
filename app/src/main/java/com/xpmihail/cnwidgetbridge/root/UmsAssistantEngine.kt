@@ -293,9 +293,28 @@ object UmsAssistantEngine {
                 installApkViaRoot(globalApkPath).getOrThrow()
             } else {
                 // Without CorePatch, cleanly remove the CN UMS system update back to stock Global UMS.
+                // Note: `pm uninstall-system-updates` can return a non-zero exit code on Android even
+                // when it prints "Success", so check stdout/stderr instead of only exit code.
                 val res = RootShell.exec("pm uninstall-system-updates $UMS_PKG")
-                if (!res.isSuccess) {
-                    error("Could not revert UMS updates: ${(res.out + res.err).joinToString(" ")}")
+                val output = (res.out + res.err).joinToString(" ").trim()
+                val reverted = res.isSuccess ||
+                    output.contains("Success", ignoreCase = true) ||
+                    output.contains("not updated", ignoreCase = true) ||
+                    output.contains("No system updates", ignoreCase = true)
+                if (!reverted) {
+                    error("Could not revert UMS updates: $output")
+                }
+
+                // If the user had a newer Global UMS APK saved/picked, optionally re-apply it
+                // over factory stock (no CorePatch needed for same-version or upgrade installs).
+                if (!globalApkPath.isNullOrEmpty() && File(globalApkPath).isFile) {
+                    val tmp = "/data/local/tmp/cnwb_ums_global_restore.apk"
+                    RootShell.exec(
+                        "cp -f \"$globalApkPath\" $tmp",
+                        "chmod 644 $tmp",
+                        "pm install -r $tmp",
+                        "rm -f $tmp",
+                    )
                 }
             }
         }

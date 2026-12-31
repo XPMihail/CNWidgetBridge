@@ -200,6 +200,12 @@ object UmsWidgetEngine {
             }
 
             pushDbToUms(workDb)
+            // If `uninstall-system-updates` cleared UMS data, restore backed-up stock prefs too
+            // so UMS recognizes the database as initialized instead of resetting it.
+            val stockPrefs = File(stockBackupDir(context), "card_config.xml")
+            if (stockPrefs.isFile) {
+                restorePrefsIfMissing(stockPrefs)
+            }
             workDb.delete()
             addedCount
         }
@@ -430,14 +436,27 @@ object UmsWidgetEngine {
 
     private suspend fun pushDbToUms(localDb: File) {
         val uid = getUmsUid()
+        val dbDir = "/data/data/$UMS_PKG/databases"
         val res = RootShell.exec(
             "am force-stop $UMS_PKG",
+            "mkdir -p $dbDir",
+            "chown $uid:$uid $dbDir",
+            "chmod 771 $dbDir",
             "rm -f ${UMS_DB}-wal ${UMS_DB}-shm",
             "cp -f ${localDb.absolutePath} $UMS_DB",
             "chown $uid:$uid $UMS_DB",
             "chmod 660 $UMS_DB",
+            "restorecon -R $dbDir 2>/dev/null || true",
         )
         require(res.isSuccess) { "Failed to write UMS database back to $UMS_DB" }
+    }
+
+    private suspend fun restorePrefsIfMissing(stockPrefs: File) {
+        val uid = getUmsUid()
+        val prefsDir = "/data/data/$UMS_PKG/shared_prefs"
+        RootShell.exec(
+            "if [ ! -f $UMS_PREFS ]; then mkdir -p $prefsDir && chown $uid:$uid $prefsDir && chmod 771 $prefsDir && cp -f ${stockPrefs.absolutePath} $UMS_PREFS && chown $uid:$uid $UMS_PREFS && chmod 660 $UMS_PREFS && (restorecon -R $prefsDir 2>/dev/null || true); fi",
+        )
     }
 
     private suspend fun getUmsUid(): String {

@@ -112,7 +112,7 @@ object DependencyChecker {
                 green = listOf("17.1.24"),
                 yellow = listOf("17.0.60", "17.0.48", "17.0.42"),
                 orange = listOf("17.16.40", "17.20.6", "17.14.60", "17.14.40", "17.13.50", "17.13.40"),
-                red = emptyList(),
+                red = listOf("17.17.40"),
             ),
             "ums_global" to AppCompatRule(
                 green = listOf("17.26.6", "17.30.0"),
@@ -121,7 +121,7 @@ object DependencyChecker {
                 red = emptyList(),
             ),
             "ums_cn" to AppCompatRule(
-                green = listOf("17.30.5", "17.30.0"),
+                green = listOf("17.34.0", "17.30.5", "17.30.0"),
                 yellow = listOf("17.30.x", "17.28.x", "17.26.x", "17.24.x", "17.22.x"),
                 orange = listOf("17.20.x", "17.18.x"),
                 red = emptyList(),
